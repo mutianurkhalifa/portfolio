@@ -1,5 +1,148 @@
 @import "tailwindcss";
 
-* {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: #123c73;
+    color: #f8fbff;
+    overflow-x: hidden;
+  }
+}
+
+.font-display {
+  font-family: 'Irish Grover', 'Plus Jakarta Sans', cursive;
+  font-weight: 400;
+  letter-spacing: 0.025em;
+}
+
+/* Signature Neo-Brutalist Pop Shadow */
+.pop-shadow {
+  box-shadow: 4px 4px 0px #000000;
+}
+
+.pop-shadow-sm {
+  box-shadow: 3px 3px 0px #000000;
+}
+
+.pop-shadow-lg {
+  box-shadow: 7px 7px 0px #000000;
+}
+
+/* Crisp cloud label with stroke behind fill */
+.cloud-label {
+  font-family: 'Irish Grover', 'Plus Jakarta Sans', cursive;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  color: #ffffff;
+  -webkit-text-stroke: 2.5px #000000;
+  paint-order: stroke fill;
+  filter: drop-shadow(0 2px 0 #000000);
+}
+
+/* Subtle dot-matrix canvas texture so the deep navy background feels rich */
+.bg-dot-pattern {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+/* Retro CRT TV scanlines & phosphor vignette (matches reference overlay) */
+.crt-scanlines {
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.045) 0px,
+      rgba(255, 255, 255, 0.045) 1px,
+      rgba(0, 0, 0, 0.22) 1px,
+      rgba(0, 0, 0, 0.22) 3px
+    ),
+    repeating-linear-gradient(
+      to right,
+      rgba(255, 0, 128, 0.025) 0px,
+      rgba(0, 255, 255, 0.025) 1px,
+      rgba(0, 0, 0, 0.02) 2px
+    );
+}
+
+.crt-vignette {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 0, 0, 0) 54%,
+    rgba(3, 8, 20, 0.42) 82%,
+    rgba(0, 0, 0, 0.82) 100%
+  );
+}
+
+@keyframes crtRoll {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100vh);
+  }
+}
+
+.crt-roll-beam {
+  height: 110px;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.055) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: crtRoll 7.5s linear infinite;
+}
+
+/* Soft dreamy light glows on deep navy canvas (matches Figma background) */
+.bg-glow-blob {
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.4) 0%,
+    rgba(182, 218, 255, 0.18) 38%,
+    rgba(18, 60, 115, 0) 72%
+  );
+  filter: blur(52px);
+  pointer-events: none;
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-5px) rotate(1.5deg);
+  }
+}
+
+@keyframes twinkleStar {
+  0%, 100% {
+    transform: scale(1) rotate(-3deg);
+  }
+  50% {
+    transform: scale(1.07) rotate(5deg);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 4.8s ease-in-out infinite;
+}
+
+.animate-float-gentle {
+  animation: floatGentle 5.5s ease-in-out infinite;
+}
+
+.animate-twinkle {
+  animation: twinkleStar 4s ease-in-out infinite;
 }

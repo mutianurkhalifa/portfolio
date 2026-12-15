@@ -1,243 +1,325 @@
-export const projects = [
+export const SITE_CONFIG = {
+  name: 'Mutia Nur Khalifa',
+  email: 'mutia.khalifa@gmail.com',
+  github: 'https://github.com/mutianurkhalifa',
+  linkedin: 'https://www.linkedin.com/in/mutianurkhalifa/',
+  // Isi link Google Drive / PDF CV kamu di sini jika sudah siap:
+  cvUrl: '',
+}
+
+export const assetUrl = (path: string) => {
+  if (!path) return ''
+  if (/^https?:\/\//.test(path)) return path
+  const cleanPath = path.replace(/^\/+/, '')
+  const base = import.meta.env.BASE_URL || '/'
+  return `${base.endsWith('/') ? base : `${base}/`}${cleanPath}`
+}
+
+export interface ProjectProcessStep {
+  step: string
+  title: string
+  desc: string
+  image: string
+}
+
+export interface Project {
+  id: string
+  lockerCode: string
+  category: 'iot' | 'web' | 'design' | 'infra-ai'
+  domainLabel: string
+  title: string
+  shortTitle: string
+  year: string
+  type: string
+  role: string
+  tools: string[]
+  summary: string
+  impact: string
+  learned: string
+  demoVideo: string
+  tags: string[]
+  report?: string
+  cover: string
+  coverType: 'image' | 'video'
+  coverPoster?: string
+  docs: string[]
+  process: ProjectProcessStep[]
+}
+
+export const projects: Project[] = [
   {
-    id: "socker",
-    title: "Socker — Smoke Sucker",
-    year: "2022",
-    type: "Group Project (3 people)",
-    role: "Product Designer & Co-developer",
-    tools: ["IoT", "MQ2 Sensor", "Telegram Bot", "Arduino","esp32"],
-    summary: "An IoT-based device that detects cigarette smoke in non-smoking areas using an MQ2 gas sensor. When smoke is detected, it automatically activates a suction fan and diffuser while sending an instant alert via Telegram to authorized personnel.",
-    impact: "Designed the product casing from scratch using Ibis and co-developed the sensor and Telegram notification system. The product was showcased at the school open house event, receiving strong positive responses from visitors.",
-    learned: "Learned how to translate a real social problem — people smoking in restricted areas — into a functional hardware-software product. Gained experience collaborating across design and engineering roles within a small team. Because this project, Im in love with Internet Of Things for the first time! and that's the reson why I put this project first! I learn a lot from socker.",
-    demoVideo: "/docs/socker-demo.mp4",
-    tags: ["IoT", "Product Design", "Arduino", "Telegram Bot", "MQ2 Sensor", "Social Impact"],
-    report: "",
-    cover: "/docs/pamfletsocker1.jpg",
-    coverType: "image",
-    docs: [
-      "/docs/pamfletsocker1.png",
+    id: 'socker',
+    lockerCode: '#01',
+    category: 'iot',
+    domainLabel: 'IoT & Embedded Systems',
+    title: 'Socker — Smoke Sucker',
+    shortTitle: 'Socker',
+    year: '2022',
+    type: 'Group Project (3 people)',
+    role: 'Product Designer & Co-developer',
+    tools: ['IoT', 'MQ2 Sensor', 'Telegram Bot', 'Arduino', 'ESP32'],
+    summary:
+      'An IoT-based device that detects cigarette smoke in non-smoking areas using an MQ2 gas sensor. When smoke is detected, it automatically activates a suction fan and diffuser while sending an instant alert via Telegram to authorized personnel.',
+    impact:
+      'Designed the product casing from scratch using Ibis and co-developed the sensor and Telegram notification system. The product was showcased at the school open house event, receiving strong positive responses from visitors.',
+    learned:
+      "Learned how to translate a real social problem — people smoking in restricted areas — into a functional hardware-software product. Gained experience collaborating across design and engineering roles within a small team. Because of this project, I fell in love with the Internet of Things for the first time, and that's why I put this project first!",
+    demoVideo: assetUrl('docs/socker-demo.mp4'),
+    tags: ['IoT', 'Product Design', 'Arduino', 'Telegram Bot', 'MQ2 Sensor', 'Social Impact'],
+    report: '',
+    cover: assetUrl('docs/pamfletsocker1.jpg'),
+    coverType: 'image',
+    docs: [assetUrl('docs/pamfletsocker12.png')],
+    process: [
+      {
+        step: '01',
+        title: 'Discussion & Planning',
+        desc: 'Discussed the overall concept and form of Socker, including all the components needed to bring it to life — from the sensor and fan to the diffuser and notification system.',
+        image: assetUrl('docs/socker-process1.jpg'),
+      },
+      {
+        step: '02',
+        title: 'Component Testing',
+        desc: 'Before integrating everything, each component was tested and run separately. We studied how each part worked individually — from the MQ2 sensor to the Telegram bot — then connected them one by one according to the intended logic.',
+        image: assetUrl('docs/socker-process2.png'),
+      },
+      {
+        step: '03',
+        title: 'Wiring — Assembly the Components',
+        desc: 'Assembly the components in fixed PCB manually.',
+        image: assetUrl('docs/socker-process3.png'),
+      },
+      {
+        step: '04',
+        title: 'Program — Assembly the Components',
+        desc: 'Assembled and programmed the logic for every component.',
+        image: assetUrl('docs/socker-process4.png'),
+      },
+      {
+        step: '05',
+        title: 'Building the Acrylic Casing',
+        desc: 'Once the system was running, the device casing was built using acrylic material, cut and assembled based on a sketch designed from the very beginning. The casing was crafted to be both functional and visually clean.',
+        image: assetUrl('docs/socker-process5.jpg'),
+      },
+      {
+        step: '06',
+        title: 'Final Socker',
+        desc: 'Completed device ready for demonstration at the open house.',
+        image: assetUrl('docs/socker-process6.png'),
+      },
     ],
+  },
+  {
+    id: 'trashey',
+    lockerCode: '#02',
+    category: 'web',
+    domainLabel: 'Web Development',
+    title: 'Trashey',
+    shortTitle: 'Trashey',
+    year: '2023',
+    type: 'Group Project (2 people)',
+    role: 'Frontend & Backend',
+    tools: ['PHP Native', 'Laravel', 'MySQL', 'UI/UX Design'],
+    summary:
+      'A fully functional web platform that converts waste into digital coins. Users submit waste items — used cooking oil, plastic bottles, skincare packaging — for pickup and recycling, and receive coins redeemable for products or cash, creating a circular economy incentive.',
+    impact:
+      'Developed the entire platform independently — from UI design to backend logic, QR code integration via Laravel, and coin redemption system. The website was fully functional and demonstrated at school with complete features.',
+    learned:
+      'Learned full-stack web development end-to-end. Discovered the power of combining technology with behavioral incentives to drive real-world environmental change. It was my first time handling software end-to-end, and I enjoyed every process of making this website!',
+    demoVideo: '',
+    tags: ['PHP', 'Laravel', 'MySQL', 'UI/UX Design', 'Circular Economy', 'Full-Stack'],
+    report: '',
+    cover: assetUrl('docs/trashey-thumbnail.png'),
+    coverType: 'image',
+    coverPoster: assetUrl('docs/trashey-thumbnail.png'),
+    docs: [],
     process: [
       {
-        step: "01",
-        title: "Discussion & Planning",
-        desc: "Discussed the overall concept and form of Socker, including all the components needed to bring it to life — from the sensor and fan to the diffuser and notification system.",
-        image: "/docs/socker-process1.jpg",
+        step: '01',
+        title: 'Ideation & System Design',
+        desc: 'Defined the platform concept — mapping the full user flow from waste submission to coin earning and redemption. Planned the database structure and determined all the features needed to make the circular economy system work.',
+        image: assetUrl('docs/trashey-process2.png'),
       },
       {
-        step: "02",
-        title: "Component Testing",
-        desc: "Before integrating everything, each component was tested and run separately. We studied how each part worked individually — from the MQ2 sensor to the Telegram bot — then connected them one by one according to the intended logic.",
-        image: "/docs/socker-process2.png",
+        step: '02',
+        title: 'UI Design & Frontend',
+        desc: 'Designed the website layout before coding — covering the main page, waste submission form, user coin dashboard, and redemption page. Implemented directly using PHP Native with a focus on clarity and ease of use.',
+        image: assetUrl('docs/trashey-process1.png'),
       },
       {
-        step: "03",
-        title: "Wiring - Assembly the components",
-        desc: "Assembly the components in fix PCB manually.",
-        image: "/docs/socker-process3.png",
-      },
-      {
-        step: "04",
-        title: "Program - Assembly the components",
-        desc: "Assembly Program the logic every component",
-        image: "/docs/socker-process4.png",
-      },
-      {
-        step: "05",
-        title: "Building the Acrylic Casing",
-        desc: "Once the system was running, the device casing was built using acrylic material, cut and assembled based on a sketch designed from the very beginning. The casing was crafted to be both functional and visually clean.",
-        image: "/docs/socker-process5.jpg",
-      },
-      {
-        step: "06",
-        title: "Final Socker",
-        desc: "",
-        image: "/docs/socker-process6.png",
+        step: '03',
+        title: 'Backend & QR Code Integration',
+        desc: 'Built the backend logic using Laravel — including the coin system, QR code generation for waste pickup verification, and the full redemption flow that allows users to convert coins into products or cash.',
+        image: assetUrl('docs/trashey-process3.png'),
       },
     ],
   },
   {
-    id: "trashey",
-    title: "Trashey",
-    year: "2023",
-    type: "Group Project (2 people)",
-    role: "Frontend & Backend",
-    tools: ["PHP Native", "Laravel", "MySQL", "UI/UX Design"],
-    summary: "A fully functional web platform that converts waste into digital coins. Users submit waste items — used cooking oil, plastic bottles, skincare packaging — for pickup and recycling, and receive coins redeemable for products or cash, creating a circular economy incentive.",
-    impact: "Developed the entire platform independently — from UI design to backend logic, QR code integration via Laravel, and coin redemption system. The website was fully functional and demonstrated at school with complete features.",
-    learned: "Learned full-stack web development end-to-end. Discovered the power of combining technology with behavioral incentives to drive real-world environmental change. Strengthened belief that good design and good values can coexist in one product. It was my first time to handling a software, and I enjoy every process making this website!",
-    demoVideo: "",
-    tags: ["PHP", "Laravel", "MySQL", "UI/UX Design", "Circular Economy", "Full-Stack"],
-    report: "https://drive.google.com/your-link-here",
-    cover: "/docs/trashey-cover.mp4",
-    coverType: "video",
-    coverPoster: "/docs/trashey-thumbnail.png",
+    id: 'productive-clock',
+    lockerCode: '#03',
+    category: 'iot',
+    domainLabel: 'IoT & Embedded Systems',
+    title: 'Productive Clock',
+    shortTitle: 'PClock',
+    year: '2024',
+    type: 'Individual',
+    role: 'Solo Developer & Designer',
+    tools: ['ESP32', 'LED Matrix RGB P10', 'PHP', 'Laravel'],
+    summary:
+      'A multifunctional LED matrix clock designed to help people stay focused without being distracted by their phones. Features include a Pomodoro timer, daily prayer schedule, sleep light, and classroom countdown timer — all controlled remotely via smartphone.',
+    impact:
+      'Built the entire hardware wiring and software system independently. Navigated complex wiring challenges through repeated iteration. Presented at final year seminar with positive feedback and recommendation for further development. Currently in personal daily use.',
+    learned:
+      'Learned to persist through hardware failure and iterate methodically. Understood how a single device can serve multiple real-life needs through thoughtful feature design, and how user observation drives better product decisions. Doing all roles alone made me fall in love with product design!',
+    demoVideo: assetUrl('docs/productive-clock-demo.mp4'),
+    tags: ['IoT', 'ESP32', 'LED Matrix', 'PHP', 'Product Design'],
+    report: 'https://drive.google.com/file/d/1hdX7gKB_rahAodwSr6FOhQZYVESMf521/view?usp=sharing',
+    cover: assetUrl('docs/Productive Clock.jpg'),
+    coverType: 'image',
     docs: [],
     process: [
       {
-        step: "01",
-        title: "Ideation & System Design",
-        desc: "Defined the platform concept — mapping the full user flow from waste submission to coin earning and redemption. Planned the database structure and determined all the features needed to make the circular economy system work.",
-        image: "/docs/trashey-process2.png",
+        step: '01',
+        title: 'Planning & Sketching',
+        desc: 'Started with a brainstorming session sparked by observation during my internship — the office was far from a mosque, and people needed clear time reminders to stay productive without checking their phones.',
+        image: assetUrl('docs/pclock-process1.jpg'),
       },
       {
-        step: "02",
-        title: "UI Design & Frontend",
-        desc: "Designed the website layout before coding — covering the main page, waste submission form, user coin dashboard, and redemption page. Implemented directly using PHP Native with a focus on clarity and ease of use.",
-        image: "/docs/trashey-process1.png",
+        step: '02',
+        title: 'Design System',
+        desc: 'Mapped out how each feature would work from start to finish. This was the most complex part — visualizing device behavior before any physical build began and refining it through multiple revisions.',
+        image: assetUrl('docs/pclock-process2.jpg'),
       },
       {
-        step: "03",
-        title: "Backend & QR Code Integration",
-        desc: "Built the backend logic using Laravel — including the coin system, QR code generation for waste pickup verification, and the full redemption flow that allows users to convert coins into products or cash.",
-        image: "/docs/trashey-process3.png",
+        step: '03',
+        title: 'Wiring the Components',
+        desc: 'Assembled all components onto a PCB manually based on the circuit design. Learned power budgeting, running ESP32 solely on an adapter, and troubleshooting short circuits.',
+        image: assetUrl('docs/pclock-process3.jpg'),
+      },
+      {
+        step: '04',
+        title: 'Assembling the Case',
+        desc: 'Built the device casing using plywood, nailed together to securely hold and protect the wired components inside.',
+        image: assetUrl('docs/pclock-process4.jpg'),
+      },
+      {
+        step: '05',
+        title: 'Programming',
+        desc: 'Wrote code for each component separately, then integrated them one by one. This was my favorite and most mentally demanding stage.',
+        image: assetUrl('docs/pclock-process6.png'),
+      },
+      {
+        step: '06',
+        title: 'Designing the Product Mascot',
+        desc: 'Created a custom product mascot named PClock in a signature purple identity so the hardware felt like a complete, thoughtful product.',
+        image: assetUrl('docs/pclock-process7.png'),
+      },
+      {
+        step: '07',
+        title: 'Final Product',
+        desc: 'Finished Productive Clock in daily operation.',
+        image: assetUrl('docs/pclock-process5.png'),
       },
     ],
   },
   {
-    id: "productive-clock",
-    title: "Productive Clock",
-    year: "2024",
-    type: "Individual",
-    role: "Solo Developer & Designer",
-    tools: ["ESP32", "LED Matrix RGB P10", "PHP", "Laravel"],
-    summary: "A multifunctional LED matrix clock designed to help people stay focused without being distracted by their phones. Features include a Pomodoro timer, daily prayer schedule, sleep light, and classroom countdown timer — all controlled remotely via smartphone.",
-    impact: "Built the entire hardware wiring and software system independently. Navigated complex wiring challenges through repeated iteration. Presented at final year seminar with positive feedback and recommendation for further development. Currently in personal daily use.",
-    learned: "Learned to persist through hardware failure and iterate methodically. Understood how a single device can serve multiple real-life needs through thoughtful feature design, and how user observation drives better product decisions. Because I do this project all alone, all role I do it alone, so it was valuable experience, I like to design product because this project and after that I Focusing myself to design!",
-    demoVideo: "/docs/productive-clock-demo.mp4",
-    tags: ["IoT", "ESP32", "LED Matrix", "PHP", "Product Design"],
-    report: "https://drive.google.com/your-link-here",
-    cover: "/docs/Productive Clock.jpg",
-    coverType: "image",
+    id: 'line-follower',
+    lockerCode: '#04',
+    category: 'iot',
+    domainLabel: 'IoT & Embedded Systems',
+    title: 'Line Follower Robot',
+    shortTitle: 'Line Follower',
+    year: '2025',
+    type: 'Group Project (4 people)',
+    role: 'Hardware Builder & Co-developer',
+    tools: ['Arduino', 'IR Sensors', 'Motor Driver', 'EasyEDA'],
+    summary:
+      'A line-following robot built and programmed to autonomously navigate a track using infrared sensors. The robot detects a contrasting line on the ground and adjusts motor speed in real time to stay on course.',
+    impact:
+      'Handled the complete hardware assembly, EasyEDA PCB layout, and wiring independently, while contributing to the programming logic and sensor calibration.',
+    learned:
+      'Gained foundational experience in robotics, custom PCB printing, sensor integration, and real-time control logic while collaborating efficiently in a 4-person engineering team.',
+    demoVideo: '',
+    tags: ['Robotics', 'Arduino', 'IR Sensor', 'Hardware', 'Teamwork'],
+    report: '',
+    cover: assetUrl('docs/cover-lf.png'),
+    coverType: 'image',
     docs: [],
     process: [
       {
-        step: "01",
-        title: "Planning, Sketching",
-        desc: "Started with a brainstorming session to define what to build. The idea for Productive Clock came from a personal observation during my internship — the office was far from a mosque, and I noticed people around me really needed time reminders to stay productive throughout the day. That moment sparked the concept. I validated the idea by asking people around me whether a device like this would be useful, and the responses were positive. That gave me the confidence to pursue it as my final school project.",
-        image: "/docs/pclock-process1.jpg",
+        step: '01',
+        title: 'PCB Design',
+        desc: 'Designed the custom PCB layout using EasyEDA — my first time printing a PCB, solving layout errors one by one.',
+        image: assetUrl('docs/lf-process1.JPG'),
       },
       {
-        step: "02",
-        title: "Design System",
-        desc: "Mapped out how each feature would work from start to finish. This was the most complex part of the process — I had to visualize how the device would behave before any physical build began. It went through the most revisions too, because every detail had to be thought through carefully before moving forward.",
-        image: "/docs/pclock-process2.jpg",
+        step: '02',
+        title: 'Wiring & Soldering',
+        desc: 'Soldered every component carefully onto the printed PCB and debugged joints together as a team.',
+        image: assetUrl('docs/lf-process2.JPG'),
       },
       {
-        step: "03",
-        title: "Wiring the Components",
-        desc: "Assembled all components onto a PCB manually based on the circuit design. This took considerable time — there were moments where the board short-circuited from too much power, and others where it wasn't getting enough. I learned a lot about hardware wiring here: figuring out how to run the ESP32 solely on an adapter, calculating the power requirements of each component, and choosing the right adapter. I had touched on this during Socker, but working on Productive Clock made everything much clearer since I handled it entirely on my own.",
-        image: "/docs/pclock-process3.jpg",
+        step: '03',
+        title: 'Programming',
+        desc: 'Tested each sensor and motor module individually before uniting them into the autonomous navigation program.',
+        image: assetUrl('docs/lf-process3.JPG'),
       },
       {
-        step: "04",
-        title: "Assembling the Case",
-        desc: "Built the device casing using plywood, nailed together to securely hold and protect the wired components inside.",
-        image: "/docs/pclock-process4.jpg",
+        step: '04',
+        title: 'Calibration',
+        desc: 'Calibrated all IR sensors prior to running the robot for accurate track detection and smooth cornering.',
+        image: assetUrl('docs/lf-process4.PNG'),
       },
       {
-        step: "05",
-        title: "Programming",
-        desc: "As usual, I wrote the code for each component separately, then connected them one by one based on their relationships. This was both my favorite and most mentally demanding part — it required a lot of logical thinking to figure out how each piece would interact with the others. But out of everything I did, this is the stage I enjoyed the most.",
-        image: "/docs/pclock-process6.jpg",
+        step: '05',
+        title: 'Final Robot',
+        desc: 'Completed autonomous line follower robot.',
+        image: assetUrl('docs/lf-process5.png'),
       },
-      {
-        step: "06",
-        title: "Designing the Product Mascot",
-        desc: "After the device was fully functional, I went one step further and created a product mascot. I wanted to present more than just a working tool to my teachers — I wanted it to feel like a real product. Since I genuinely enjoy digital design, I designed the mascot myself and named it PClock, giving it a signature purple color as its identity.",
-        image: "/docs/pclock-process7.jpg",
-      },
-      {
-        step: "07",
-        title: "Final",
-        desc: "",
-        image: "/docs/pclock-process5.png",
-      },
-    ]
+    ],
   },
   {
-    id: "line-follower",
-    title: "Line Follower Robot",
-    year: "2025",
-    type: "Group Project (4 people)",
-    role: "Hardware Builder & Co-developer",
-    tools: ["Arduino", "IR Sensors", "Motor Driver"],
-    summary: "A line-following robot built and programmed to autonomously navigate a track using infrared sensors. The robot detects a contrasting line on the ground and adjusts motor speed in real time to stay on course.",
-    impact: "Handled the complete hardware assembly and wiring independently, as well as contributing to the programming logic. Took on a significant share of the hands-on build work within the team.",
-    learned: "Gained foundational experience in robotics, sensor integration, and real-time control logic. Learned to work efficiently under the practical constraints of a team project with shared responsibilities.",
-    demoVideo: "",
-    tags: ["Robotics", "Arduino", "IR Sensor", "Hardware", "Teamwork"],
-    report: "",
-    cover: "/docs/cover-lf.png",
-    coverType: "image",
-    docs: [],
-    process: [
-    {
-      step: "01",
-      title: "PCB Design",
-      desc: "Designed the PCB layout using EasyEDA. This was the most crucial step in the entire process — it was my first time printing a PCB, so everything had to be right since it would directly affect the final result. It was also the most enjoyable part: designing the layout, solving errors one by one, and figuring out what needed to be fixed. I handled the PCB design side entirely on my own.",
-      image: "/docs/lf-process1.JPG",
-    },
-    {
-      step: "02",
-      title: "Wiring",
-      desc: "Once the PCB was printed, we moved on to wiring each component using a soldering iron, which required careful handling throughout. We made a few mistakes along the way — overusing the soldering iron and applying too much solder — but all of it was manageable and we worked through each issue as it came.",
-      image: "/docs/lf-process2.JPG",
-    },
-    {
-      step: "03",
-      title: "Programming",
-      desc: "Wrote the code by testing each component individually first, then assembled everything together into a unified program once each part was confirmed to be working correctly.",
-      image: "/docs/lf-process3.JPG",
-    },
-    {
-      step: "04",
-      title: "Calibration",
-      desc: "Calibrated all the sensors before running the line follower to ensure accurate detection and smooth navigation along the track.",
-      image: "/docs/lf-process4.PNG",
-    },
-      {
-        step: "05",
-        title: "Final",
-        desc: "",
-        image: "/docs/lf-process5.png",
-      },
-    ]
-  },
-  {
-    id: "fuse-mascot",
-    title: "FUSE Mascot",
-    year: "2024-2025",
-    type: "Individual",
-    role: "Illustrator & Creative Director",
-    tools: ["Affinity Illustrator", "Character Design", "Event Branding"],
-    summary: "A fully original astronaut mascot character designed for FUSE, an annual exhibition event at my department. The character, Fuzio, continues a universe from the previous year — depicting an astronaut who has reached outer space and discovered a black hole leading to a tropical forest.",
-    impact: "Produced the complete character illustration from scratch over 2 months, used as the primary visual asset across all event materials. Designed every detail from helmet shading to color palette and chest insignia independently.",
-    learned: "Deepened my understanding of visual storytelling and character consistency. Learned how design choices — color, form, posture — can communicate narrative without words, and how a mascot can become the soul of an event brand.",
-    demoVideo: "",
-    tags: ["Illustration", "Character Design", "Visual Storytelling", "Affinity Illustrator", "Event Branding"],
-    cover: "/docs/image.png",
-    coverType: "image",
+    id: 'fuse-mascot',
+    lockerCode: '#05',
+    category: 'design',
+    domainLabel: 'Graphic Design',
+    title: 'FUSE Mascot — Fuzio',
+    shortTitle: 'FUSE Mascot',
+    year: '2024–2025',
+    type: 'Individual',
+    role: 'Illustrator & Creative Director',
+    tools: ['Affinity Illustrator', 'Character Design', 'Event Branding'],
+    summary:
+      'A fully original astronaut mascot character designed for FUSE, an annual exhibition event at my department. The character, Fuzio, continues a universe from the previous year — depicting an astronaut who has reached outer space and discovered a black hole leading to a tropical forest.',
+    impact:
+      'Produced the complete character illustration from scratch over 2 months, used as the primary visual asset across all event materials. Designed every detail from helmet shading to color palette and chest insignia independently.',
+    learned:
+      'Deepened my understanding of visual storytelling and character consistency. Learned how design choices — color, form, posture — communicate narrative without words and make a mascot the soul of an event brand.',
+    demoVideo: '',
+    tags: ['Illustration', 'Character Design', 'Visual Storytelling', 'Affinity Illustrator', 'Event Branding'],
+    report: '',
+    cover: assetUrl('docs/image.png'),
+    coverType: 'image',
     docs: [],
     process: [
       {
-        step: "POSTER",
-        title: "Banner",
-        desc: "",
-        image: "/docs/poster.png",
+        step: 'POSTER',
+        title: 'Event Banner',
+        desc: 'Main promotional banner featuring Fuzio in the FUSE exhibition universe.',
+        image: assetUrl('docs/poster.png'),
       },
       {
-        step: "FUZIO",
-        title: "Mascot",
-        desc: "",
-        image: "/docs/21.png",
+        step: 'FUZIO 01',
+        title: 'Mascot Exploration',
+        desc: 'Character sheet and helmet lighting refinement.',
+        image: assetUrl('docs/21.png'),
       },
       {
-        step: "FUZIO",
-        title: "Mascot",
-        desc: "",
-        image: "/docs/22.png",
+        step: 'FUZIO 02',
+        title: 'Mascot Pose & Branding',
+        desc: 'Final character pose adapted across event collateral.',
+        image: assetUrl('docs/22.png'),
       },
-    ]
+    ],
   },
 ]

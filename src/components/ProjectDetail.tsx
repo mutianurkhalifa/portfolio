@@ -1,165 +1,224 @@
-import { useState, useRef } from 'react'
-import { useParams, useNavigate } from 'react-router-dom'
-import { projects } from '../data/project'
+import { useEffect, useRef, useState } from 'react'
+import { useNavigate, useParams } from 'react-router-dom'
+import { assetUrl, projects } from '../data/project'
+import Footer from './Footer'
 
-function ProjectDetail() {
-  const { id } = useParams()
+function ProjectDetailContent({ id }: { id?: string }) {
   const navigate = useNavigate()
   const [selected, setSelected] = useState<string | null>(null)
   const videoRef = useRef<HTMLVideoElement | null>(null)
   const [isPlaying, setIsPlaying] = useState(true)
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })
+  }, [id])
 
   const currentIndex = projects.findIndex((p) => p.id === id)
   const project = projects[currentIndex]
   const prevProject = projects[currentIndex - 1]
   const nextProject = projects[currentIndex + 1]
 
-  if (!project) return <p className="text-center text-pink-300 mt-20">Project not found 🌸</p>
+  if (!project) {
+    return (
+      <div className="min-h-screen bg-[#123c73] text-white flex flex-col items-center justify-center p-8 text-center">
+        <p className="font-display text-2xl text-[#ff8dc6] mb-4">Project not found 🌸</p>
+        <button
+          onClick={() => navigate('/')}
+          className="px-5 py-2.5 rounded-full bg-[#ff73b9] text-black font-display font-bold border-2 border-black pop-shadow-sm cursor-pointer"
+        >
+          ← Back to Portfolio
+        </button>
+      </div>
+    )
+  }
 
   return (
-    <div className="min-h-screen bg-white relative overflow-hidden">
-
-      {/* Blur blobs */}
-      <div className="fixed top-[-120px] left-[-120px] w-96 h-96 bg-pink-300 rounded-full blur-3xl opacity-30 pointer-events-none" />
-      <div className="fixed top-[300px] right-[-100px] w-80 h-80 bg-rose-300 rounded-full blur-3xl opacity-25 pointer-events-none" />
-      <div className="fixed bottom-[50px] left-[-80px] w-72 h-72 bg-pink-200 rounded-full blur-3xl opacity-35 pointer-events-none" />
-      <div className="fixed bottom-[-100px] right-[-100px] w-96 h-96 bg-rose-200 rounded-full blur-3xl opacity-30 pointer-events-none" />
+    <div className="min-h-screen bg-[#123c73] text-white relative overflow-hidden">
+      {/* Atmospheric Glow Blobs */}
+      <div className="bg-glow-blob fixed -top-24 -left-24 w-96 h-96 opacity-60" />
+      <div className="bg-glow-blob fixed top-[35%] -right-24 w-80 h-80 opacity-50" />
+      <div className="bg-glow-blob fixed -bottom-24 left-1/4 w-96 h-96 opacity-45" />
 
       {/* Hero Banner */}
-      <div className="w-full h-80 bg-gradient-to-br from-pink-200 via-rose-100 to-white flex flex-col items-center justify-center text-center px-8 relative">
-        <div className="absolute top-4 right-12 text-6xl opacity-20 select-none">🌸</div>
-        <div className="absolute bottom-4 left-12 text-4xl opacity-10 select-none">🌷</div>
+      <header className="relative w-full py-14 sm:py-20 px-6 bg-gradient-to-b from-[#174a8a] via-[#123c73] to-[#0f3363] border-b-2 border-black text-center overflow-hidden">
+        <img
+          src={assetUrl('photos/Star 1.png')}
+          alt=""
+          className="w-10 sm:w-14 absolute top-6 left-6 sm:left-16 animate-twinkle opacity-85 pointer-events-none"
+        />
+        <img
+          src={assetUrl('photos/Star 1.png')}
+          alt=""
+          className="w-10 sm:w-14 absolute bottom-6 right-6 sm:right-16 animate-twinkle opacity-85 pointer-events-none"
+          style={{ animationDelay: '0.8s' }}
+        />
 
-        {/* Project indicator */}
-        <div className="flex items-center gap-2 mb-4">
-          {projects.map((_, i) => (
-            <div
-              key={i}
-              className={`rounded-full transition-all duration-300 ${
-                i === currentIndex
-                  ? 'w-6 h-2 bg-pink-400'
-                  : 'w-2 h-2 bg-pink-200'
-              }`}
-            />
-          ))}
+        <div className="relative z-10 max-w-3xl mx-auto">
+          {/* Project indicator dots */}
+          <div className="flex items-center justify-center gap-2 mb-4">
+            {projects.map((p, i) => (
+              <button
+                key={p.id}
+                type="button"
+                onClick={() => navigate(`/project/${p.id}`)}
+                aria-label={`View ${p.title}`}
+                className={`rounded-full transition-all duration-300 cursor-pointer border border-black ${
+                  i === currentIndex ? 'w-7 h-2.5 bg-[#ff73b9]' : 'w-2.5 h-2.5 bg-white/40 hover:bg-white/70'
+                }`}
+              />
+            ))}
+          </div>
+
+          <div className="inline-flex items-center gap-2 bg-[#0b274d] border-2 border-black pop-shadow-sm rounded-full px-4 py-1 text-xs font-display font-bold text-[#ff9dcf] mb-3">
+            <span>{project.lockerCode}</span>
+            <span>·</span>
+            <span>Project {currentIndex + 1} of {projects.length}</span>
+            <span>·</span>
+            <span>{project.year}</span>
+          </div>
+
+          <h1 className="font-display text-3xl sm:text-5xl md:text-6xl font-bold text-white mb-3 drop-shadow-[0_4px_0_#000]">
+            {project.title}
+          </h1>
+          <p className="text-[#ff8dc6] font-display font-semibold text-base sm:text-xl">
+            {project.role} · <span className="text-blue-100 font-normal">{project.type}</span>
+          </p>
         </div>
-        <p className="text-pink-300 text-xs tracking-widest uppercase mb-2">
-          Project {currentIndex + 1} of {projects.length}
-        </p>
-        <p className="text-pink-300 text-sm mb-2 tracking-widest uppercase">{project.type} · {project.year}</p>
-        <h1 className="text-6xl font-bold text-pink-500 mb-3">{project.title}</h1>
-        <p className="text-pink-400 text-lg">{project.role}</p>
-      </div>
+      </header>
 
-      <div className="max-w-3xl mx-auto px-8 py-12 relative">
-
+      <main className="relative z-10 max-w-4xl mx-auto px-5 sm:px-8 py-10 sm:py-14">
         {/* Back button */}
-      <button
-        onClick={() => {
-          navigate('/')
-          setTimeout(() => {
-            document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })
-          }, 100)
-        }}
-        className="text-pink-300 hover:text-pink-500 transition-colors mb-10 flex items-center gap-2"
-      >
-        ← Back to Projects
-      </button>
+        <button
+          type="button"
+          onClick={() => {
+            navigate('/')
+            setTimeout(() => {
+              document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })
+            }, 120)
+          }}
+          className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white hover:bg-blue-50 text-[#123c73] font-display font-bold text-sm border-2 border-black pop-shadow-sm mb-8 transition-transform hover:-translate-y-0.5 cursor-pointer"
+        >
+          ← Back to Lockers
+        </button>
 
         {/* Tools */}
-        <div className="flex flex-wrap gap-2 mb-12">
+        <div className="flex flex-wrap gap-2 mb-10">
           {project.tools.map((t) => (
-            <span key={t} className="bg-pink-100 text-pink-400 text-sm px-4 py-1 rounded-full">{t}</span>
+            <span
+              key={t}
+              className="bg-[#ff73b9] text-black font-display font-semibold text-xs sm:text-sm px-4 py-1.5 rounded-full border-2 border-black pop-shadow-sm"
+            >
+              {t}
+            </span>
           ))}
         </div>
 
-        {/* Summary */}
-        <section className="mb-12">
-          <h2 className="text-2xl font-bold text-pink-400 mb-4">About this project</h2>
-          <p className="text-gray-500 leading-relaxed text-lg">{project.summary}</p>
-        </section>
-
         {/* Cover */}
-        {project.cover ? (
-          project.coverType === "video" ? (
-            <div className="relative w-full rounded-3xl mb-12 aspect-video overflow-hidden group">
-              <video
-                ref={videoRef}
-                src={project.cover}
-                poster={project.coverPoster}
-                className="w-full h-full object-cover"
-                autoPlay
-                loop
-                muted
-                playsInline
-              />
-              <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                <button
-                  onClick={() => {
-                    const v = videoRef.current
-                    if (!v) return
-                    isPlaying ? v.pause() : v.play()
-                    setIsPlaying(!isPlaying)
-                  }}
-                  className="bg-white/80 text-pink-500 px-5 py-2 rounded-full text-sm font-medium hover:bg-white transition-all"
-                >
-                  {isPlaying ? '⏸ Pause' : '▶ Play'}
-                </button>
-                <button
-                  onClick={() => {
-                    const v = videoRef.current
-                    if (!v) return
-                    v.currentTime = 0
-                    v.play()
-                    setIsPlaying(true)
-                  }}
-                  className="bg-white/80 text-pink-500 px-5 py-2 rounded-full text-sm font-medium hover:bg-white transition-all"
-                >
-                  ↺ Restart
-                </button>
+        {project.cover && (
+          <div className="mb-12 rounded-3xl border-2 border-black pop-shadow-lg overflow-hidden bg-[#0b274d]">
+            {project.coverType === 'video' ? (
+              <div className="relative w-full aspect-video group">
+                <video
+                  ref={videoRef}
+                  src={project.cover}
+                  poster={project.coverPoster}
+                  className="w-full h-full object-cover"
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                />
+                <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const v = videoRef.current
+                      if (!v) return
+                      if (isPlaying) {
+                        v.pause()
+                      } else {
+                        v.play()
+                      }
+                      setIsPlaying(!isPlaying)
+                    }}
+                    className="bg-white text-black px-4 py-1.5 rounded-full text-sm font-display font-bold border-2 border-black pop-shadow-sm cursor-pointer"
+                  >
+                    {isPlaying ? '⏸ Pause' : '▶ Play'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const v = videoRef.current
+                      if (!v) return
+                      v.currentTime = 0
+                      v.play()
+                      setIsPlaying(true)
+                    }}
+                    className="bg-white text-black px-4 py-1.5 rounded-full text-sm font-display font-bold border-2 border-black pop-shadow-sm cursor-pointer"
+                  >
+                    ↺ Restart
+                  </button>
+                </div>
               </div>
-            </div>
-          ) : (
-            <img
-              src={project.cover}
-              alt="Cover"
-              className="w-full rounded-3xl mb-12 object-cover aspect-video"
-            />
-          )
-        ) : (
-          <div className="w-full aspect-video bg-pink-100 rounded-3xl mb-12 flex items-center justify-center">
-            <p className="text-pink-300">Cover Image 🌸</p>
+            ) : (
+              <img
+                src={project.cover}
+                alt={project.title}
+                onClick={() => setSelected(project.cover)}
+                className="w-full object-cover max-h-[480px] cursor-pointer hover:scale-[1.01] transition-transform"
+              />
+            )}
           </div>
         )}
 
-        {/* Impact */}
-        <section className="mb-12">
-          <h2 className="text-2xl font-bold text-pink-400 mb-4">What I Did</h2>
-          <p className="text-gray-500 leading-relaxed text-lg">{project.impact}</p>
-        </section>
+        {/* Summary & Impact Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+          <section className="bg-[#0e2d57]/90 border-2 border-black pop-shadow rounded-3xl p-6 sm:p-7">
+            <h2 className="font-display text-xl sm:text-2xl font-bold text-[#ff8dc6] mb-3">
+              About This Project
+            </h2>
+            <p className="text-blue-100 leading-relaxed text-sm sm:text-base">{project.summary}</p>
+          </section>
 
-        {/* Process */}
+          <section className="bg-[#0e2d57]/90 border-2 border-black pop-shadow rounded-3xl p-6 sm:p-7">
+            <h2 className="font-display text-xl sm:text-2xl font-bold text-[#ff8dc6] mb-3">
+              What I Did
+            </h2>
+            <p className="text-blue-100 leading-relaxed text-sm sm:text-base">{project.impact}</p>
+          </section>
+        </div>
+
+        {/* Process Timeline */}
         {project.process && project.process.length > 0 && (
           <section className="mb-12">
-            <h2 className="text-2xl font-bold text-pink-400 mb-8">The Process</h2>
-            <div className="flex flex-col gap-10">
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-white mb-6 drop-shadow-[0_3px_0_#000]">
+              The <span className="text-[#ff73b9]">Process</span>
+            </h2>
+            <div className="flex flex-col gap-6">
               {project.process.map(({ step, title, desc, image }) => (
-                <div key={step} className="flex gap-6 items-start">
-                  <p className="text-5xl font-bold text-pink-100 shrink-0">{step}</p>
-                  <div className="flex-1">
-                    <h3 className="text-pink-400 font-semibold text-lg mb-2">{title}</h3>
-                    <p className="text-gray-400 leading-relaxed mb-4">{desc}</p>
-                    {image ? (
+                <div
+                  key={`${step}-${title}`}
+                  className="bg-[#0e2d57]/90 border-2 border-black pop-shadow rounded-3xl p-5 sm:p-7 flex flex-col md:flex-row gap-6 items-start"
+                >
+                  <div className="bg-[#ff73b9] text-black font-display font-bold text-xl sm:text-2xl px-4 py-2 rounded-2xl border-2 border-black pop-shadow-sm shrink-0">
+                    {step}
+                  </div>
+                  <div className="flex-1 w-full">
+                    <h3 className="font-display font-bold text-white text-lg sm:text-xl mb-2">
+                      {title}
+                    </h3>
+                    {desc && (
+                      <p className="text-blue-100/90 text-sm sm:text-base leading-relaxed mb-4">
+                        {desc}
+                      </p>
+                    )}
+                    {image && (
                       <img
                         src={image}
                         alt={title}
-                        className="w-full rounded-2xl object-cover aspect-video cursor-pointer hover:scale-105 transition-all duration-300"
                         onClick={() => setSelected(image)}
+                        className="w-full rounded-2xl border-2 border-black object-cover aspect-video cursor-pointer hover:scale-[1.01] transition-transform duration-300"
                       />
-                    ) : (
-                      <div className="w-full h-48 bg-pink-50 rounded-2xl flex items-center justify-center">
-                        <p className="text-pink-200 text-sm">Process Image 🌸</p>
-                      </div>
                     )}
                   </div>
                 </div>
@@ -171,8 +230,10 @@ function ProjectDetail() {
         {/* Demo Video */}
         {project.demoVideo && (
           <section className="mb-12">
-            <h2 className="text-2xl font-bold text-pink-400 mb-6">How It Works</h2>
-            <div className="rounded-3xl overflow-hidden">
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-white mb-5 drop-shadow-[0_3px_0_#000]">
+              How It <span className="text-[#ff73b9]">Works</span>
+            </h2>
+            <div className="rounded-3xl overflow-hidden border-2 border-black pop-shadow-lg bg-black">
               <video
                 src={project.demoVideo}
                 className="w-full aspect-video object-cover"
@@ -185,87 +246,97 @@ function ProjectDetail() {
 
         {/* Project Report */}
         {project.report && (
-        <div className="flex justify-center mb-16">
-          <a
-            href={project.report}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 bg-pink-100 text-pink-500 font-medium px-6 py-3 rounded-full hover:bg-pink-200 transition-all mb-16"
-          >
-            📄 Read Full Report
-          </a>
+          <div className="flex justify-center mb-12">
+            <a
+              href={project.report}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 bg-[#ff73b9] hover:bg-[#ff8ac5] text-black font-display font-bold px-6 py-3 rounded-full border-2 border-black pop-shadow transition-transform hover:-translate-y-0.5"
+            >
+              📄 Read Full Report
+            </a>
           </div>
         )}
 
         {/* What I Learned */}
-        <section className="mb-12">
-          <h2 className="text-2xl font-bold text-pink-400 mb-4">What I Learned</h2>
-          <p className="text-gray-500 leading-relaxed text-lg">{project.learned}</p>
+        <section className="bg-[#174a8a]/85 border-2 border-black pop-shadow rounded-3xl p-6 sm:p-8 mb-10">
+          <h2 className="font-display text-xl sm:text-2xl font-bold text-[#ff8dc6] mb-3">
+            What I Learned
+          </h2>
+          <p className="text-blue-100 leading-relaxed text-sm sm:text-base">{project.learned}</p>
         </section>
 
         {/* Tags */}
-        <div className="flex flex-wrap gap-2 pt-8 border-t border-pink-100 mb-16">
+        <div className="flex flex-wrap gap-2 pb-10 border-b border-white/15 mb-10">
           {project.tags.map((tag) => (
-            <span key={tag} className="bg-pink-50 text-pink-400 text-xs px-3 py-1 rounded-full">{tag}</span>
+            <span
+              key={tag}
+              className="bg-[#0b274d] text-[#ff9dcf] text-xs font-semibold px-3.5 py-1.5 rounded-full border border-black"
+            >
+              #{tag}
+            </span>
           ))}
         </div>
 
-
-        {/* Prev / Next navigation */}
-        <div className="flex justify-between items-center pt-8 border-t border-pink-100">
+        {/* Prev / Next Navigation */}
+        <div className="flex flex-col sm:flex-row justify-between items-stretch sm:items-center gap-4">
           {prevProject ? (
             <button
+              type="button"
               onClick={() => navigate(`/project/${prevProject.id}`)}
-              className="flex flex-col items-start gap-1 text-left group"
+              className="flex flex-col items-start gap-1 text-left px-5 py-3 rounded-2xl bg-[#0e2d57] hover:bg-[#174a8a] border-2 border-black pop-shadow-sm cursor-pointer transition-colors"
             >
-              <span className="text-pink-200 text-xs group-hover:text-pink-400 transition-colors">← Previous</span>
-              <span className="text-pink-400 font-semibold group-hover:text-pink-600 transition-colors">{prevProject.title}</span>
+              <span className="text-[#ff9dcf] text-xs font-bold">← Previous Locker</span>
+              <span className="font-display text-white font-bold">{prevProject.title}</span>
             </button>
-          ) : <div />}
+          ) : (
+            <div />
+          )}
 
           {nextProject ? (
             <button
+              type="button"
               onClick={() => navigate(`/project/${nextProject.id}`)}
-              className="flex flex-col items-end gap-1 text-right group"
+              className="flex flex-col items-end gap-1 text-right px-5 py-3 rounded-2xl bg-[#0e2d57] hover:bg-[#174a8a] border-2 border-black pop-shadow-sm cursor-pointer transition-colors"
             >
-              <span className="text-pink-200 text-xs group-hover:text-pink-400 transition-colors">Next →</span>
-              <span className="text-pink-400 font-semibold group-hover:text-pink-600 transition-colors">{nextProject.title}</span>
+              <span className="text-[#ff9dcf] text-xs font-bold">Next Locker →</span>
+              <span className="font-display text-white font-bold">{nextProject.title}</span>
             </button>
-          ) : <div />}
+          ) : (
+            <div />
+          )}
         </div>
+      </main>
 
-      </div>
-
-      {/* Footer */}
-      <div className="w-full border-t border-pink-100 bg-pink-50 px-12 py-8 mt-8 flex flex-col md:flex-row justify-between items-center gap-4">
-        <div>
-          <p className="text-pink-500 font-bold text-lg">Mutia Nur Khalifa</p>
-          <p className="text-pink-300 text-sm">Politeknik Manufaktur Bandung · Teknologi Rekayasa Informatika Industri</p>
-        </div>
-        <div className="flex gap-6 text-pink-300 text-sm">
-          <a href="mailto:mutia.khalifa@gmail.com" className="hover:text-pink-500 transition-colors">mutia.email@gmail.com</a>
-          <a href="https://github.com/mutianurkhalifa" className="hover:text-pink-500 transition-colors">GitHub</a>
-          <a href="https://www.linkedin.com/in/mutianurkhalifa/" className="hover:text-pink-500 transition-colors">LinkedIn</a>
-        </div>
-      </div>
+      <Footer />
 
       {/* Lightbox */}
       {selected && (
         <div
           onClick={() => setSelected(null)}
-          className="fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-8"
+          className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 sm:p-8"
         >
           <img
             src={selected}
             alt="Preview"
-            className="max-w-4xl max-h-screen rounded-2xl shadow-2xl"
+            className="max-w-4xl max-h-[90vh] rounded-2xl border-2 border-white/30 shadow-2xl object-contain"
           />
-          <button className="absolute top-6 right-8 text-white text-3xl hover:text-pink-300">✕</button>
+          <button
+            type="button"
+            aria-label="Close preview"
+            className="absolute top-5 right-6 bg-[#ff73b9] text-black font-bold w-10 h-10 rounded-full border-2 border-black pop-shadow-sm flex items-center justify-center cursor-pointer"
+          >
+            ✕
+          </button>
         </div>
       )}
-
     </div>
   )
+}
+
+function ProjectDetail() {
+  const { id } = useParams()
+  return <ProjectDetailContent key={id} id={id} />
 }
 
 export default ProjectDetail

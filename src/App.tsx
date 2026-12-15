@@ -1,25 +1,29 @@
+import { useState } from 'react'
 import { Routes, Route } from 'react-router-dom'
-import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import About from './components/About'
 import Skills from './components/Skills'
 import Projects from './components/Projects'
 import Footer from './components/Footer'
-import ProjectDetailBento from './components/ ProjectDetailBento'
+import FloatingDock from './components/FloatingDock'
 import ProjectDetail from './components/ProjectDetail'
-import ProjectDetailApple from './components/ ProjectDetailApple'
 
-// di dalam <Routes>
+export type ProjectCategory = 'all' | 'iot' | 'web' | 'design' | 'infra-ai'
 
 function Home() {
+  const [selectedCategory, setSelectedCategory] = useState<ProjectCategory>('all')
+
   return (
-    <div>
-      <Navbar />
-      <Hero />
+    <div className="min-h-screen bg-[#123c73]">
+      <Hero onSelectDomain={setSelectedCategory} />
       <About />
       <Skills />
-      <Projects />
+      <Projects
+        selectedCategory={selectedCategory}
+        onCategoryChange={setSelectedCategory}
+      />
       <Footer />
+      <FloatingDock />
     </div>
   )
 }
@@ -28,9 +32,8 @@ function App() {
   return (
     <Routes>
       <Route path="/" element={<Home />} />
-      <Route path="/project-bento/:id" element={<ProjectDetailBento />} />
       <Route path="/project/:id" element={<ProjectDetail />} />
-      <Route path="/project-apple/:id" element={<ProjectDetailApple />} />
+      <Route path="*" element={<Home />} />
     </Routes>
   )
 }
