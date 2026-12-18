@@ -42,7 +42,8 @@ const bottomClouds: CloudConfig[] = [
   {
     label: 'Artificial Intelligence',
     delay: 0.5,
-    target: 'skills',
+    target: 'projects',
+    filter: 'infra-ai',
   },
   {
     label: 'Graphic Design',
@@ -69,12 +70,14 @@ function CloudButton({
       whileHover={{ scale: 1.06, y: -5 }}
       whileTap={{ scale: 0.97 }}
       style={{ animationDelay: `${cloud.delay}s` }}
-      className={`relative w-full max-w-[260px] xl:max-w-[300px] aspect-[1100/584] flex items-center justify-center cursor-pointer animate-float-slow ${cloud.offsetClass ?? ''}`}
-      title={`Explore ${cloud.label}`}
+      className={`relative w-full max-w-[260px] xl:max-w-[300px] aspect-[1100/584] flex items-center justify-center animate-float-slow ${cloud.offsetClass ?? ''}`}
+      title={`View ${cloud.label}`}
     >
       <img
         src={assetUrl('photos/Group 14.png')}
         alt=""
+        width={1100}
+        height={584}
         className="w-full h-full object-contain select-none drop-shadow-[0_10px_18px_rgba(0,0,0,0.35)]"
       />
       <span className="cloud-label absolute inset-0 flex items-center justify-center pt-5 px-7 text-center text-xs sm:text-sm xl:text-[15px] font-bold leading-snug">
@@ -110,23 +113,20 @@ function Hero({ onSelectDomain }: HeroProps) {
       {/* Center Radial Spotlight behind PoRTFoLIo */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[620px] h-[300px] rounded-full bg-white/15 blur-3xl pointer-events-none" />
 
-      {/* Main Content — Full Width inside CRT TV Safe Margin so edges are never empty */}
+      {/* Main Content inside CRT TV Safe Margin */}
       <div className="relative z-10 w-full flex-1 flex flex-col justify-between px-7 sm:px-12 md:px-16 lg:px-20 py-7 sm:py-9 gap-3">
-        {/* Top Retro TV Broadcast HUD Bar (Edge-to-Edge) */}
+        {/* Top Retro TV Broadcast HUD Bar */}
         <div className="w-full flex flex-wrap items-start justify-between gap-4 text-[10px] sm:text-xs font-display tracking-wide text-blue-100/90 uppercase">
           <div className="text-left leading-tight">
             <p className="font-bold text-white">Mutia Nur Khalifa</p>
-            <p className="text-[#ff9dcf] text-[10px]">(IOT · WEB · GRAPHIC DESIGN)</p>
+            <p className="text-[#ff9dcf] text-[10px]">(IOT · NETWORKING · WEB · AI)</p>
           </div>
 
           <div className="hidden md:flex items-center gap-2.5 bg-[#0b274d]/85 border-2 border-black pop-shadow-sm rounded-full px-4 py-1 text-[11px] font-semibold">
-            <span className="inline-flex items-center gap-1.5 text-[#ff5c8a] font-bold">
-              <span className="w-2 h-2 rounded-full bg-[#ff3b73] animate-ping" />
-              REC
-            </span>
-            <span className="text-blue-200/60">|</span>
-            <span className="text-white">CH-01</span>
-            <span className="text-blue-200/60">·</span>
+            <span className="text-[#ff73b9] font-bold">CH-01</span>
+            <span className="text-blue-200/60" aria-hidden="true">|</span>
+            <span className="text-white">PORTFOLIO</span>
+            <span className="text-blue-200/60" aria-hidden="true">·</span>
             <span className="text-blue-100">POLMAN BANDUNG</span>
           </div>
 
@@ -141,7 +141,7 @@ function Hero({ onSelectDomain }: HeroProps) {
           </div>
         </div>
 
-        {/* Top Row: 3 Floating Clouds spread edge-to-edge inside TV screen */}
+        {/* Top Row: 3 Floating Clouds */}
         <div className="hidden lg:flex items-start justify-between gap-6 w-full px-2 xl:px-6">
           {topClouds.map((cloud) => (
             <CloudButton
@@ -152,7 +152,7 @@ function Hero({ onSelectDomain }: HeroProps) {
           ))}
         </div>
 
-        {/* Centerpiece Row: Full-width 3-column symmetric layout so left/right sides are richly filled & nothing overlaps */}
+        {/* Centerpiece Row */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
@@ -160,20 +160,24 @@ function Hero({ onSelectDomain }: HeroProps) {
           className="relative w-full flex flex-col items-center text-center my-auto py-1"
         >
           <div className="w-full grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr] items-center gap-4 sm:gap-6">
-            {/* Left Column: Full-size Left Star + Subtle Accent */}
             <div className="hidden sm:flex items-start justify-end pr-2 md:pr-6 -mt-8 md:-mt-12">
               <img
                 src={assetUrl('photos/Star 1.png')}
                 alt=""
+                width={96}
+                height={96}
                 className="w-16 md:w-20 lg:w-24 h-auto animate-twinkle select-none pointer-events-none drop-shadow-[0_8px_16px_rgba(0,0,0,0.35)]"
               />
             </div>
 
-            {/* Center Column: PoRTFoLIo + By MuTia NuR KHaLiFa */}
             <div className="flex flex-col items-center">
+              <h1 className="sr-only">Portfolio by Mutia Nur Khalifa</h1>
               <img
                 src={assetUrl('photos/fontbolt-8.png')}
-                alt="PoRTFoLIo"
+                alt="Portfolio"
+                width={530}
+                height={140}
+                fetchPriority="high"
                 className="w-[250px] sm:w-[390px] md:w-[480px] xl:w-[530px] h-auto select-none drop-shadow-[0_12px_22px_rgba(0,0,0,0.35)]"
               />
 
@@ -181,72 +185,80 @@ function Hero({ onSelectDomain }: HeroProps) {
                 <img
                   src={assetUrl('photos/fontbolt-7.png')}
                   alt="By"
+                  width={48}
+                  height={32}
                   className="w-7 sm:w-10 md:w-12 h-auto select-none"
                 />
                 <img
                   src={assetUrl('photos/fontbolt-4.png')}
-                  alt="MuTia NuR KHaLiFa"
+                  alt="Mutia Nur Khalifa"
+                  width={410}
+                  height={56}
                   className="w-[195px] sm:w-[300px] md:w-[370px] xl:w-[410px] h-auto select-none"
                 />
               </div>
             </div>
 
-            {/* Right Column: Cartoon Mutia (Group 15.png) + Full-size Right Star completely clear */}
             <div className="hidden sm:flex items-end justify-start pl-1 md:pl-4 gap-4 md:gap-8">
-              <motion.div
-                whileHover={{ rotate: [-3, 4, -2, 0], y: -5 }}
-                transition={{ duration: 0.4 }}
-                className="relative group cursor-pointer shrink-0 -mt-6"
-              >
+              <div className="relative group shrink-0 -mt-6">
                 <img
                   src={assetUrl('photos/Group 15.png')}
-                  alt="Mutia cartoon character"
+                  alt="Mutia illustrated character"
+                  width={112}
+                  height={140}
                   className="w-20 md:w-24 xl:w-28 h-auto animate-float-gentle drop-shadow-[0_8px_14px_rgba(0,0,0,0.45)] select-none"
                 />
                 <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-200 absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap bg-white text-black font-display font-bold text-xs px-3 py-1 rounded-full border-2 border-black pop-shadow-sm pointer-events-none">
-                  Hi! Welcome ✨
+                  Hi! Welcome
                 </span>
-              </motion.div>
+              </div>
 
               <img
                 src={assetUrl('photos/Star 1.png')}
                 alt=""
+                width={96}
+                height={96}
                 className="w-16 md:w-20 lg:w-24 h-auto translate-y-6 md:translate-y-8 animate-twinkle select-none pointer-events-none drop-shadow-[0_8px_16px_rgba(0,0,0,0.35)] shrink-0"
                 style={{ animationDelay: '1.1s' }}
               />
             </div>
           </div>
 
-          {/* Mobile Cartoon Avatar + Stars (visible on xs screens) */}
+          {/* Mobile Cartoon Avatar + Stars */}
           <div className="sm:hidden flex items-center justify-center gap-5 mt-4">
             <img
               src={assetUrl('photos/Star 1.png')}
               alt=""
+              width={48}
+              height={48}
               className="w-12 h-auto animate-twinkle select-none pointer-events-none"
             />
             <img
               src={assetUrl('photos/Group 15.png')}
-              alt="Mutia cartoon character"
+              alt="Mutia illustrated character"
+              width={72}
+              height={90}
               className="w-18 h-auto animate-float-gentle drop-shadow-[0_8px_14px_rgba(0,0,0,0.45)] select-none"
             />
             <img
               src={assetUrl('photos/Star 1.png')}
               alt=""
+              width={48}
+              height={48}
               className="w-12 h-auto animate-twinkle select-none pointer-events-none"
               style={{ animationDelay: '1.1s' }}
             />
           </div>
 
-          {/* Dynamic Role Pill */}
-          <div className="mt-5 bg-[#0b274d]/90 backdrop-blur-sm border-2 border-black pop-shadow-sm rounded-full px-5 py-1.5 inline-flex items-center gap-2.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#ff73b9] animate-pulse shrink-0" />
+          {/* Dynamic Role Line */}
+          <div className="mt-5 bg-[#0b274d]/95 border-2 border-black pop-shadow-sm rounded-full px-5 py-1.5 inline-flex items-center">
             <TypeAnimation
               sequence={[
-                'Industrial Informatics Student 🎓',
+                'Industrial Informatics Student',
                 2000,
-                'IoT, Web & Product Designer 🌸',
+                'IoT, Networking & Web Developer',
                 2000,
-                'Politeknik Manufaktur Bandung ⚙️',
+                'Politeknik Manufaktur Bandung',
                 2000,
               ]}
               wrapper="p"
@@ -264,26 +276,26 @@ function Hero({ onSelectDomain }: HeroProps) {
                 onSelectDomain?.('all')
                 document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })
               }}
-              className="px-4 sm:px-5 py-2 rounded-2xl bg-[#ff73b9] hover:bg-[#ff8ac5] text-black font-display font-bold text-xs sm:text-sm border-2 border-black pop-shadow hover:-translate-y-0.5 active:translate-y-0.5 transition-all cursor-pointer inline-flex items-center gap-2"
+              className="min-h-[44px] px-4 sm:px-5 py-2 rounded-2xl bg-[#ff73b9] hover:bg-[#ff8ac5] text-black font-display font-bold text-xs sm:text-sm border-2 border-black pop-shadow hover:-translate-y-0.5 active:translate-y-0.5 transition-all inline-flex items-center gap-2"
             >
               <span className="bg-black text-[#ff73b9] text-[10px] px-1.5 py-0.5 rounded-md font-mono">CH 04</span>
-              <span>Open My Lockers 🔓</span>
+              <span>Open My Lockers</span>
             </button>
             <button
               type="button"
               onClick={() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })}
-              className="px-4 sm:px-5 py-2 rounded-2xl bg-white hover:bg-blue-50 text-[#123c73] font-display font-bold text-xs sm:text-sm border-2 border-black pop-shadow hover:-translate-y-0.5 active:translate-y-0.5 transition-all cursor-pointer inline-flex items-center gap-2"
+              className="min-h-[44px] px-4 sm:px-5 py-2 rounded-2xl bg-white hover:bg-blue-50 text-[#123c73] font-display font-bold text-xs sm:text-sm border-2 border-black pop-shadow hover:-translate-y-0.5 active:translate-y-0.5 transition-all inline-flex items-center gap-2"
             >
               <span className="bg-[#123c73] text-white text-[10px] px-1.5 py-0.5 rounded-md font-mono">CH 02</span>
-              <span>About Me ✨</span>
+              <span>About Me</span>
             </button>
             <button
               type="button"
               onClick={() => document.getElementById('skills')?.scrollIntoView({ behavior: 'smooth' })}
-              className="px-4 sm:px-5 py-2 rounded-2xl bg-[#0e2d57] hover:bg-[#194e94] text-white font-display font-bold text-xs sm:text-sm border-2 border-black pop-shadow hover:-translate-y-0.5 active:translate-y-0.5 transition-all cursor-pointer inline-flex items-center gap-2"
+              className="min-h-[44px] px-4 sm:px-5 py-2 rounded-2xl bg-[#0e2d57] hover:bg-[#194e94] text-white font-display font-bold text-xs sm:text-sm border-2 border-black pop-shadow hover:-translate-y-0.5 active:translate-y-0.5 transition-all inline-flex items-center gap-2"
             >
               <span className="bg-[#ff73b9] text-black text-[10px] px-1.5 py-0.5 rounded-md font-mono">CH 03</span>
-              <span>Skills ⚡</span>
+              <span>Skills</span>
             </button>
           </div>
 
@@ -299,7 +311,7 @@ function Hero({ onSelectDomain }: HeroProps) {
           </div>
         </motion.div>
 
-        {/* Bottom Row: 2 Floating Clouds spread edge-to-edge + Scroll Cue (Desktop) */}
+        {/* Bottom Row: 2 Floating Clouds + Scroll Cue (Desktop) */}
         <div className="hidden lg:flex items-end justify-between gap-6 w-full px-2 xl:px-6">
           <CloudButton
             cloud={bottomClouds[0]}
@@ -308,9 +320,9 @@ function Hero({ onSelectDomain }: HeroProps) {
           <button
             type="button"
             onClick={() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })}
-            className="mb-3 px-4 py-1.5 rounded-full bg-[#0b274d]/85 hover:bg-[#ff73b9] hover:text-black text-blue-100 font-display text-xs font-semibold border border-white/25 hover:border-black transition-all cursor-pointer animate-bounce"
+            className="mb-3 min-h-[44px] px-4 py-1.5 rounded-full bg-[#0b274d]/85 hover:bg-[#ff73b9] hover:text-black text-blue-100 font-display text-xs font-semibold border border-white/25 hover:border-black transition-all"
           >
-            Scroll to explore ↓
+            Scroll to About
           </button>
           <CloudButton
             cloud={bottomClouds[1]}
@@ -318,7 +330,7 @@ function Hero({ onSelectDomain }: HeroProps) {
           />
         </div>
 
-        {/* Bottom Retro TV Broadcast HUD Bar (Edge-to-Edge) */}
+        {/* Bottom Retro TV Broadcast HUD Bar */}
         <div className="w-full flex flex-wrap items-center justify-between gap-3 pt-1 text-[10px] sm:text-xs font-display tracking-wide text-blue-100/90 uppercase">
           <div className="text-left leading-tight">
             <p className="font-bold text-white">PORTFOLIO</p>
@@ -348,7 +360,7 @@ function Hero({ onSelectDomain }: HeroProps) {
       <div className="crt-scanlines absolute inset-0 z-20 pointer-events-none opacity-65" />
       <div className="crt-vignette absolute inset-0 z-20 pointer-events-none" />
 
-      {/* Curved CRT TV Outer Frame Bezel SVG — thinner edges so sides don't eat into space */}
+      {/* Curved CRT TV Outer Frame Bezel SVG */}
       <svg
         viewBox="0 0 1000 600"
         preserveAspectRatio="none"
@@ -360,7 +372,6 @@ function Hero({ onSelectDomain }: HeroProps) {
             <feGaussianBlur stdDeviation="4" />
           </filter>
         </defs>
-        {/* Soft blurred inner CRT edge shadow */}
         <path
           fill="#000000"
           fillOpacity="0.55"
@@ -368,7 +379,6 @@ function Hero({ onSelectDomain }: HeroProps) {
           filter="url(#crtSoftEdge)"
           d="M0 0 H1000 V600 H0 Z M26 18 Q500 4 974 18 Q992 300 974 582 Q500 596 26 582 Q8 300 26 18 Z"
         />
-        {/* Crisp outer CRT TV black frame */}
         <path
           fill="#04060b"
           fillRule="evenodd"

@@ -27,19 +27,23 @@ function Footer() {
         <div className="w-16 h-16 rounded-full bg-[#ff73b9] border-2 border-black pop-shadow-sm overflow-hidden flex items-center justify-center mb-1">
           <img
             src={assetUrl('photos/Group 15.png')}
-            alt="Mutia cartoon avatar"
+            alt="Mutia illustrated avatar"
+            width={56}
+            height={56}
             className="w-14 h-14 object-contain object-top translate-y-1"
           />
         </div>
 
         <span className="px-3.5 py-1 rounded-full bg-[#123c73] border border-[#ff73b9]/60 text-[#ff9dcf] font-display font-bold text-xs uppercase tracking-wider">
-          End of Broadcast · Thanks for tuning in! 📺
+          End of Broadcast · Thanks for visiting
         </span>
 
         <div className="flex items-center gap-3">
           <img
             src={assetUrl('photos/Star 1.png')}
             alt=""
+            width={28}
+            height={28}
             className="w-7 h-7 animate-twinkle"
           />
           <p className="font-display font-bold text-2xl sm:text-3xl text-white">
@@ -48,52 +52,54 @@ function Footer() {
           <img
             src={assetUrl('photos/Star 1.png')}
             alt=""
+            width={28}
+            height={28}
             className="w-7 h-7 animate-twinkle"
             style={{ animationDelay: '0.9s' }}
           />
         </div>
 
         <p className="text-blue-100/90 text-sm sm:text-base max-w-md">
-          Politeknik Manufaktur Bandung · Teknologi Rekayasa Informatika Industri.
-          Let&apos;s build something meaningful together! 🌸
+          Politeknik Manufaktur Bandung · Industrial Informatics Engineering.
+          Reach out for internships, collaborations, or project chats.
         </p>
 
         <div className="flex flex-wrap justify-center gap-3 mt-2">
           <a
             href={`mailto:${SITE_CONFIG.email}`}
-            className="px-5 py-2 rounded-full bg-[#ff73b9] hover:bg-[#ff8ac5] text-black font-display font-bold text-sm border-2 border-black pop-shadow-sm transition-transform hover:-translate-y-0.5"
+            className="min-h-[44px] inline-flex items-center px-5 py-2 rounded-full bg-[#ff73b9] hover:bg-[#ff8ac5] text-black font-display font-bold text-sm border-2 border-black pop-shadow-sm transition-transform hover:-translate-y-0.5"
           >
-            ✉️ Email
+            Email
           </a>
           <button
             type="button"
             onClick={handleCopyEmail}
-            className="px-5 py-2 rounded-full bg-white hover:bg-blue-50 text-[#123c73] font-display font-bold text-sm border-2 border-black pop-shadow-sm transition-transform hover:-translate-y-0.5 cursor-pointer"
+            className="min-h-[44px] inline-flex items-center px-5 py-2 rounded-full bg-white hover:bg-blue-50 text-[#123c73] font-display font-bold text-sm border-2 border-black pop-shadow-sm transition-transform hover:-translate-y-0.5"
           >
-            {copied ? 'Copied! ✓' : '📋 Copy Email'}
+            {copied ? 'Email Copied' : 'Copy Email'}
           </button>
           <a
             href={SITE_CONFIG.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="px-5 py-2 rounded-full bg-white hover:bg-blue-50 text-[#123c73] font-display font-bold text-sm border-2 border-black pop-shadow-sm transition-transform hover:-translate-y-0.5"
+            className="min-h-[44px] inline-flex items-center px-5 py-2 rounded-full bg-white hover:bg-blue-50 text-[#123c73] font-display font-bold text-sm border-2 border-black pop-shadow-sm transition-transform hover:-translate-y-0.5"
           >
-            🐙 GitHub
+            GitHub
           </a>
           <a
             href={SITE_CONFIG.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="px-5 py-2 rounded-full bg-white hover:bg-blue-50 text-[#123c73] font-display font-bold text-sm border-2 border-black pop-shadow-sm transition-transform hover:-translate-y-0.5"
+            className="min-h-[44px] inline-flex items-center px-5 py-2 rounded-full bg-white hover:bg-blue-50 text-[#123c73] font-display font-bold text-sm border-2 border-black pop-shadow-sm transition-transform hover:-translate-y-0.5"
           >
-            💼 LinkedIn
+            LinkedIn
           </a>
           <button
             type="button"
             onClick={scrollToHero}
-            className="px-5 py-2 rounded-full bg-[#123c73] hover:bg-[#194e94] text-white font-display font-bold text-sm border-2 border-black pop-shadow-sm transition-transform hover:-translate-y-0.5 cursor-pointer"
+            className="min-h-[44px] inline-flex items-center px-5 py-2 rounded-full bg-[#123c73] hover:bg-[#194e94] text-white font-display font-bold text-sm border-2 border-black pop-shadow-sm transition-transform hover:-translate-y-0.5"
           >
-            ↑ Back to TV
+            Back to Top
           </button>
         </div>
 

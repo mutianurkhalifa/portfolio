@@ -3,7 +3,7 @@ export const SITE_CONFIG = {
   email: 'mutia.khalifa@gmail.com',
   github: 'https://github.com/mutianurkhalifa',
   linkedin: 'https://www.linkedin.com/in/mutianurkhalifa/',
-  // Isi link Google Drive / PDF CV kamu di sini jika sudah siap:
+  // Add Google Drive / PDF CV link here when ready:
   cvUrl: '',
 }
 
@@ -52,7 +52,7 @@ export const projects: Project[] = [
     lockerCode: '#01',
     category: 'iot',
     domainLabel: 'IoT & Embedded Systems',
-    title: 'Socker — Smoke Sucker',
+    title: 'Socker: Smoke Sucker',
     shortTitle: 'Socker',
     year: '2022',
     type: 'Group Project (3 people)',
@@ -63,7 +63,7 @@ export const projects: Project[] = [
     impact:
       'Designed the product casing from scratch using Ibis and co-developed the sensor and Telegram notification system. The product was showcased at the school open house event, receiving strong positive responses from visitors.',
     learned:
-      "Learned how to translate a real social problem — people smoking in restricted areas — into a functional hardware-software product. Gained experience collaborating across design and engineering roles within a small team. Because of this project, I fell in love with the Internet of Things for the first time, and that's why I put this project first!",
+      "Learned how to translate a real social problem (people smoking in restricted areas) into a functional hardware-software product. Gained experience collaborating across design and engineering roles within a small team. Because of this project, I fell in love with the Internet of Things for the first time, and that's why I put this project first!",
     demoVideo: assetUrl('docs/socker-demo.mp4'),
     tags: ['IoT', 'Product Design', 'Arduino', 'Telegram Bot', 'MQ2 Sensor', 'Social Impact'],
     report: '',
@@ -74,24 +74,24 @@ export const projects: Project[] = [
       {
         step: '01',
         title: 'Discussion & Planning',
-        desc: 'Discussed the overall concept and form of Socker, including all the components needed to bring it to life — from the sensor and fan to the diffuser and notification system.',
+        desc: 'Discussed the overall concept and form of Socker, including all the components needed to bring it to life, from the sensor and fan to the diffuser and notification system.',
         image: assetUrl('docs/socker-process1.jpg'),
       },
       {
         step: '02',
         title: 'Component Testing',
-        desc: 'Before integrating everything, each component was tested and run separately. We studied how each part worked individually — from the MQ2 sensor to the Telegram bot — then connected them one by one according to the intended logic.',
+        desc: 'Before integrating everything, each component was tested and run separately. We studied how each part worked individually, from the MQ2 sensor to the Telegram bot, then connected them one by one according to the intended logic.',
         image: assetUrl('docs/socker-process2.png'),
       },
       {
         step: '03',
-        title: 'Wiring — Assembly the Components',
-        desc: 'Assembly the components in fixed PCB manually.',
+        title: 'Wiring: Assembly the Components',
+        desc: 'Assembled the components on a fixed PCB manually.',
         image: assetUrl('docs/socker-process3.png'),
       },
       {
         step: '04',
-        title: 'Program — Assembly the Components',
+        title: 'Program: Assembly the Components',
         desc: 'Assembled and programmed the logic for every component.',
         image: assetUrl('docs/socker-process4.png'),
       },
@@ -121,9 +121,9 @@ export const projects: Project[] = [
     role: 'Frontend & Backend',
     tools: ['PHP Native', 'Laravel', 'MySQL', 'UI/UX Design'],
     summary:
-      'A fully functional web platform that converts waste into digital coins. Users submit waste items — used cooking oil, plastic bottles, skincare packaging — for pickup and recycling, and receive coins redeemable for products or cash, creating a circular economy incentive.',
+      'A fully functional web platform that converts waste into digital coins. Users submit waste items (used cooking oil, plastic bottles, skincare packaging) for pickup and recycling, and receive coins redeemable for products or cash, creating a circular economy incentive.',
     impact:
-      'Developed the entire platform independently — from UI design to backend logic, QR code integration via Laravel, and coin redemption system. The website was fully functional and demonstrated at school with complete features.',
+      'Developed the entire platform independently, from UI design to backend logic, QR code integration via Laravel, and coin redemption system. The website was fully functional and demonstrated at school with complete features.',
     learned:
       'Learned full-stack web development end-to-end. Discovered the power of combining technology with behavioral incentives to drive real-world environmental change. It was my first time handling software end-to-end, and I enjoyed every process of making this website!',
     demoVideo: '',
@@ -137,19 +137,19 @@ export const projects: Project[] = [
       {
         step: '01',
         title: 'Ideation & System Design',
-        desc: 'Defined the platform concept — mapping the full user flow from waste submission to coin earning and redemption. Planned the database structure and determined all the features needed to make the circular economy system work.',
+        desc: 'Defined the platform concept by mapping the full user flow from waste submission to coin earning and redemption. Planned the database structure and determined all the features needed to make the circular economy system work.',
         image: assetUrl('docs/trashey-process2.png'),
       },
       {
         step: '02',
         title: 'UI Design & Frontend',
-        desc: 'Designed the website layout before coding — covering the main page, waste submission form, user coin dashboard, and redemption page. Implemented directly using PHP Native with a focus on clarity and ease of use.',
+        desc: 'Designed the website layout before coding, covering the main page, waste submission form, user coin dashboard, and redemption page. Implemented directly using PHP Native with a focus on clarity and ease of use.',
         image: assetUrl('docs/trashey-process1.png'),
       },
       {
         step: '03',
         title: 'Backend & QR Code Integration',
-        desc: 'Built the backend logic using Laravel — including the coin system, QR code generation for waste pickup verification, and the full redemption flow that allows users to convert coins into products or cash.',
+        desc: 'Built the backend logic using Laravel, including the coin system, QR code generation for waste pickup verification, and the full redemption flow that allows users to convert coins into products or cash.',
         image: assetUrl('docs/trashey-process3.png'),
       },
     ],
@@ -166,7 +166,7 @@ export const projects: Project[] = [
     role: 'Solo Developer & Designer',
     tools: ['ESP32', 'LED Matrix RGB P10', 'PHP', 'Laravel'],
     summary:
-      'A multifunctional LED matrix clock designed to help people stay focused without being distracted by their phones. Features include a Pomodoro timer, daily prayer schedule, sleep light, and classroom countdown timer — all controlled remotely via smartphone.',
+      'A multifunctional LED matrix clock designed to help people stay focused without being distracted by their phones. Features include a Pomodoro timer, daily prayer schedule, sleep light, and classroom countdown timer, all controlled remotely via smartphone.',
     impact:
       'Built the entire hardware wiring and software system independently. Navigated complex wiring challenges through repeated iteration. Presented at final year seminar with positive feedback and recommendation for further development. Currently in personal daily use.',
     learned:
@@ -181,13 +181,13 @@ export const projects: Project[] = [
       {
         step: '01',
         title: 'Planning & Sketching',
-        desc: 'Started with a brainstorming session sparked by observation during my internship — the office was far from a mosque, and people needed clear time reminders to stay productive without checking their phones.',
+        desc: 'Started with a brainstorming session sparked by observation during my internship: the office was far from a mosque, and people needed clear time reminders to stay productive without checking their phones.',
         image: assetUrl('docs/pclock-process1.jpg'),
       },
       {
         step: '02',
         title: 'Design System',
-        desc: 'Mapped out how each feature would work from start to finish. This was the most complex part — visualizing device behavior before any physical build began and refining it through multiple revisions.',
+        desc: 'Mapped out how each feature would work from start to finish. This was the most complex part: visualizing device behavior before any physical build began and refining it through multiple revisions.',
         image: assetUrl('docs/pclock-process2.jpg'),
       },
       {
@@ -249,7 +249,7 @@ export const projects: Project[] = [
       {
         step: '01',
         title: 'PCB Design',
-        desc: 'Designed the custom PCB layout using EasyEDA — my first time printing a PCB, solving layout errors one by one.',
+        desc: 'Designed the custom PCB layout using EasyEDA. This was my first time printing a PCB, solving layout errors one by one.',
         image: assetUrl('docs/lf-process1.JPG'),
       },
       {
@@ -283,18 +283,18 @@ export const projects: Project[] = [
     lockerCode: '#05',
     category: 'design',
     domainLabel: 'Graphic Design',
-    title: 'FUSE Mascot — Fuzio',
+    title: 'FUSE Mascot: Fuzio',
     shortTitle: 'FUSE Mascot',
-    year: '2024–2025',
+    year: '2024-2025',
     type: 'Individual',
     role: 'Illustrator & Creative Director',
     tools: ['Affinity Illustrator', 'Character Design', 'Event Branding'],
     summary:
-      'A fully original astronaut mascot character designed for FUSE, an annual exhibition event at my department. The character, Fuzio, continues a universe from the previous year — depicting an astronaut who has reached outer space and discovered a black hole leading to a tropical forest.',
+      'A fully original astronaut mascot character designed for FUSE, an annual exhibition event at my department. The character, Fuzio, continues a universe from the previous year, depicting an astronaut who has reached outer space and discovered a black hole leading to a tropical forest.',
     impact:
       'Produced the complete character illustration from scratch over 2 months, used as the primary visual asset across all event materials. Designed every detail from helmet shading to color palette and chest insignia independently.',
     learned:
-      'Deepened my understanding of visual storytelling and character consistency. Learned how design choices — color, form, posture — communicate narrative without words and make a mascot the soul of an event brand.',
+      'Deepened my understanding of visual storytelling and character consistency. Learned how design choices (color, form, posture) communicate narrative without words and make a mascot the soul of an event brand.',
     demoVideo: '',
     tags: ['Illustration', 'Character Design', 'Visual Storytelling', 'Affinity Illustrator', 'Event Branding'],
     report: '',
@@ -321,5 +321,80 @@ export const projects: Project[] = [
         image: assetUrl('docs/22.png'),
       },
     ],
+  },
+  {
+    id: 'fruit-freshness-detection',
+    lockerCode: '#06',
+    category: 'infra-ai',
+    domainLabel: 'AI Image Classification',
+    title: 'Fruit Freshness Detection',
+    shortTitle: 'Fruit Freshness',
+    year: '',
+    type: 'AI Application',
+    role: 'Developer',
+    tools: ['Computer Vision', 'CNN', 'Image Classification', 'Deep Learning'],
+    summary:
+      'Developed an AI application that classifies fruit as fresh or rotten from images using computer vision and convolutional neural network (CNN) modeling.',
+    impact:
+      'Built an image classification workflow focused on distinguishing fresh fruit from rotten fruit directly from visual input.',
+    learned:
+      'Detailed project write-up and demo screenshots will be added soon. Listed from CV (UPDATE LAST.pdf).',
+    demoVideo: '',
+    tags: ['AI', 'Computer Vision', 'Image Classification', 'CNN', 'Deep Learning'],
+    report: '',
+    cover: '',
+    coverType: 'image',
+    docs: [],
+    process: [],
+  },
+  {
+    id: 'smart-gate-cattle-barn',
+    lockerCode: '#07',
+    category: 'iot',
+    domainLabel: 'IoT Automation System',
+    title: 'Smart Gate for Cattle Barn',
+    shortTitle: 'Smart Gate',
+    year: '',
+    type: 'IoT Automation',
+    role: 'Developer',
+    tools: ['IoT', 'Embedded Systems', 'Sensors', 'Automation'],
+    summary:
+      'Developed an IoT-based automatic gate system to control access to a cattle barn.',
+    impact:
+      'Applied IoT device integration and control logic to automate physical gate access for livestock management.',
+    learned:
+      'Detailed wiring photos, components, and build notes will be added soon. Listed from CV (UPDATE LAST.pdf).',
+    demoVideo: '',
+    tags: ['IoT', 'Automation', 'Embedded Systems', 'Smart Gate'],
+    report: '',
+    cover: '',
+    coverType: 'image',
+    docs: [],
+    process: [],
+  },
+  {
+    id: 'team-project-management-app',
+    lockerCode: '#08',
+    category: 'web',
+    domainLabel: 'Application Development',
+    title: 'Team Project Management App',
+    shortTitle: 'Team PM App',
+    year: '',
+    type: 'Application Development',
+    role: 'Developer',
+    tools: ['Application Development', 'Task Tracking', 'Team Coordination'],
+    summary:
+      'Developed an application for organizing tasks and coordinating team members on a project.',
+    impact:
+      'Structured workflows to help project teams organize responsibilities and keep track of shared tasks in one place.',
+    learned:
+      'Detailed architecture notes and screenshots will be added soon. Listed from CV (UPDATE LAST.pdf).',
+    demoVideo: '',
+    tags: ['Application Development', 'Task Management', 'Teamwork'],
+    report: '',
+    cover: '',
+    coverType: 'image',
+    docs: [],
+    process: [],
   },
 ]

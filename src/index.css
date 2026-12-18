@@ -11,6 +11,23 @@
     color: #f8fbff;
     overflow-x: hidden;
   }
+
+  a[href],
+  button:not(:disabled),
+  summary,
+  select,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 3px solid #ff73b9;
+    outline-offset: 2px;
+  }
 }
 
 .font-display {
@@ -145,4 +162,17 @@
 
 .animate-twinkle {
   animation: twinkleStar 4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .crt-roll-beam,
+  .animate-float-slow,
+  .animate-float-gentle,
+  .animate-twinkle {
+    animation: none;
+  }
 }
